@@ -1,0 +1,41 @@
+class Solution {
+
+    public boolean dfs(int node, int parent, int[] visited,
+                       ArrayList<ArrayList<Integer>> adj) {
+
+        visited[node] = 1;
+
+        for (int adjacentNode : adj.get(node)) {
+
+            if (visited[adjacentNode] == 0) {
+
+                if (dfs(adjacentNode, node, visited, adj))
+                    return true;
+
+            } else if (adjacentNode != parent) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean isCycle(ArrayList<ArrayList<Integer>> adj) {
+
+        int V = adj.size();
+
+        int[] visited = new int[V];
+
+        for (int i = 0; i < V; i++) {
+
+            if (visited[i] == 0) {
+
+                if (dfs(i, -1, visited, adj))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+}
